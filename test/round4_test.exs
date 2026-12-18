@@ -482,7 +482,7 @@ defmodule Rampsend.Round4Test do
     @tag timeout: 180_000
     test "refuses unsafe manifest strings and neutralises descriptions" do
       # The generator lives only in the main repository (not in the public mirror).
-      if System.find_executable("python3") and File.exists?(Path.expand("../codegen/generate.py", __DIR__)) do
+      if System.find_executable("python3") && File.exists?(Path.expand("../codegen/generate.py", __DIR__)) do
         tmp = Path.join(System.tmp_dir!(), "rs-elixir-r4-#{System.unique_integer([:positive])}")
         File.mkdir_p!(tmp)
 

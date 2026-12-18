@@ -286,7 +286,7 @@ defmodule Rampsend.SecReviewTest do
     test "refuses manifest values that could inject code or headers" do
       manifest = Path.join([__DIR__, "..", "spec", "manifest.json"]) |> Path.expand()
 
-      if File.exists?(manifest) and System.find_executable("python3") and
+      if File.exists?(manifest) && System.find_executable("python3") &&
            File.exists?(Path.expand("../codegen/generate.py", __DIR__)) do
         base = manifest |> File.read!() |> Jason.decode!()
         [first | rest] = base["operations"]
